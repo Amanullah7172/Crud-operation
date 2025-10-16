@@ -1,0 +1,46 @@
+<form [formGroup]="studentform" (ngSubmit)="onsubmit()" 
+      class="container mt-4 p-3 border rounded shadow bg-light" 
+      style="max-width: 500px;">
+  
+  <h4 class="text-center mb-3">Student Registration Form</h4>
+
+  <div class="mb-2">
+    <label for="name" class="form-label">Student Name</label>
+    <input type="text" id="name" formControlName="name" class="form-control form-control-sm" placeholder="Enter full name">
+  </div>
+
+  <div class="mb-2">
+    <label for="age" class="form-label">Age</label>
+    <input type="number" id="age" formControlName="age" class="form-control form-control-sm" placeholder="Enter age">
+  </div>
+
+  <div class="mb-2">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" id="email" formControlName="email" class="form-control form-control-sm" placeholder="Enter email">
+  </div>
+
+  <div class="mb-2">
+    <label for="phone" class="form-label">Phone</label>
+    <input type="text" id="phone" formControlName="phone" class="form-control form-control-sm" placeholder="Enter phone number">
+  </div>
+
+  <div class="mb-2">
+    <label for="address" class="form-label">Address</label>
+    <textarea id="address" formControlName="address" class="form-control form-control-sm" placeholder="Enter address" rows="2"></textarea>
+  </div>
+
+<div class="mb-2">
+  <label for="city" class="form-label">City</label>
+  <select id="city" formControlName="city" class="form-select form-select-sm">
+    <option value="">Select a City</option>
+    <option *ngFor="let cty of cities" [value]="cty">{{ cty }}</option>
+  </select>
+</div>
+<br>
+<br>
+  <div class="d-grid">
+    
+    
+    <button type="submit" class="btn btn-sm btn-primary" [disabled]="studentform.invalid" routerLink="userlist">Submit</button>
+  </div>
+</form>
